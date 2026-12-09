@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="assets/hero-3d.svg" width="100%" alt="Charan Teja Reddy — Think. Design. Engineer.">
+  <img src="assets/hero-snake.svg" width="100%" alt="Charan Teja Reddy — Think. Design. Engineer. Animated pixel snake spelling ME.">
   <p><a href="#selected-work">Projects</a> · <a href="#activity">Activity</a> · <a href="#toolkit">Toolkit</a> · <a href="https://github.com/MCTR07?tab=repositories">Repositories</a></p>
 </div>
 
