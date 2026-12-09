@@ -1,87 +1,64 @@
 <div align="center">
-  <img src="assets/hero.svg" alt="Charan Teja Reddy — AI and ML student. Think. Design. Engineer." width="100%">
-  <p><a href="https://github.com/MCTR07?tab=repositories">Projects</a> · <a href="#technical-toolkit">Technologies</a> · <a href="https://github.com/MCTR07">GitHub</a></p>
+  <img src="assets/hero-3d.svg" width="100%" alt="Charan Teja Reddy — Think. Design. Engineer.">
+  <p><a href="#selected-work">Projects</a> · <a href="#activity">Activity</a> · <a href="#toolkit">Toolkit</a> · <a href="https://github.com/MCTR07?tab=repositories">Repositories</a></p>
 </div>
 
-## 01 / About
+I'm **Charan Teja Reddy**, an AI &amp; Machine Learning student exploring software engineering, intelligent systems and product design. I learn by building practical projects and refining both the implementation and the user experience.
 
-I'm **Charan Teja Reddy**, an AI &amp; Machine Learning student exploring software development, intelligent systems and product design. I enjoy experimenting with ideas, making interfaces feel intuitive and turning concepts into useful software.
+<img src="assets/terminal.svg" width="100%" alt="Developer terminal — current focus, projects and learning">
 
-My approach is to learn through practical projects, understand how the pieces work and iterate on both the engineering and the user experience.
+## Activity
 
-## 02 / Engineering philosophy
+<a href="https://github.com/MCTR07#year-list-container"><img src="assets/activity-3d.svg" width="100%" alt="Isometric snapshot of 10 public default-branch commits authored by MCTR07 over four UTC dates, recorded December 10, 2026"></a>
 
-> **Think clearly. Design deliberately. Engineer what matters.**
+<sub>Custom 3D snapshot from the five public repositories' default-branch commit histories, before this profile update. It is not the complete GitHub contribution calendar and does not refresh automatically.</sub>
 
-Good software is not just about adding features. It is about solving the right problem, keeping the experience simple and making the underlying implementation understandable.
+<a href="https://github.com/MCTR07"><img src="https://github-readme-activity-graph.vercel.app/graph?username=MCTR07&amp;bg_color=111214&amp;color=e4e4e7&amp;line=ff514a&amp;point=ffffff&amp;area=true&amp;hide_border=true" width="100%" alt="GitHub activity graph (external service)"></a>
 
-## 03 / Featured projects
+[View native GitHub contributions](https://github.com/MCTR07#year-list-container) · [All repositories](https://github.com/MCTR07?tab=repositories)
 
-### GRID / DOT
+## Selected work
 
-<a href="https://github.com/MCTR07/dot-"><img src="assets/grid-dot.svg" alt="GRID / DOT concept illustration with sample GPU, RAM and CPU widgets" width="100%"></a>
+<a href="https://github.com/MCTR07/dot-"><img src="assets/grid-dot-3d.svg" width="100%" alt="GRID / DOT — floating desktop system illustration"></a>
 
-A minimalist desktop widget engine inspired by dot-matrix industrial design. It brings hardware readings, a clock, calendar, media controls and focus tools into a modular desktop experience.
+**GRID / DOT** — Minimal desktop widgets for GPU, RAM, CPU and VRAM monitoring, clock, calendar and focus tools.  
+`Python` · `Tkinter` · `psutil` · `Win32`  
+v0.3 prototype; Windows-focused, macOS support incomplete. [Repository →](https://github.com/MCTR07/dot-)
 
-**Engineering:** Python · Tkinter · psutil · Windows native APIs  
-**Status:** v0.3 prototype; Windows-focused, macOS support incomplete.  
-[Explore repository →](https://github.com/MCTR07/dot-)
+<a href="https://github.com/MCTR07/agrisense-ai-dashboard"><img src="assets/agrisense-3d.svg" width="100%" alt="AgriSense AI — floating tomato field illustration"></a>
 
-### AgriSense AI
+**AgriSense AI** — Collaborative academic crop monitoring dashboard with environmental trends, crop stages and rule-based advisories.  
+`HTML` · `CSS` · `JavaScript` · `SVG`  
+Simulated data; physical IoT and ML integration are future work. [Repository →](https://github.com/MCTR07/agrisense-ai-dashboard)
 
-<a href="https://github.com/MCTR07/agrisense-ai-dashboard"><img src="assets/agrisense.svg" alt="AgriSense AI concept illustration of a tomato field" width="100%"></a>
+<a href="https://github.com/MCTR07/AG-the-cool"><img src="assets/collabscript-3d.svg" width="100%" alt="CollabScript — floating editor and team chat illustration"></a>
 
-A crop intelligence dashboard for exploring environmental readings, tomato growth stages, trends and field advisories. A collaborative academic project exploring how IoT and data can support agricultural decisions.
+**CollabScript** — Shared coding rooms, live document updates, syntax modes and integrated chat.  
+`React` · `CodeMirror` · `Node.js` · `Express` · `Socket.IO`  
+Local-development prototype; persistence, authentication and conflict-aware editing are future work. [Repository →](https://github.com/MCTR07/AG-the-cool)
 
-**Engineering:** HTML · CSS · JavaScript · SVG charts · CSS 3D  
-**Status:** Dashboard prototype with simulated sensor data and rule-based advice; live IoT and ML integration are future work.  
-[Explore repository →](https://github.com/MCTR07/agrisense-ai-dashboard)
+<sub>Project visuals are animated concept illustrations, not screenshots or live hardware data.</sub>
 
-### CollabScript
+## Toolkit
 
-<a href="https://github.com/MCTR07/AG-the-cool"><img src="assets/collabscript.svg" alt="CollabScript concept illustration of a shared editor and team chat" width="100%"></a>
+<img src="assets/tech-orbit.svg" width="100%" alt="Technology orbit: Python, JavaScript, React, Node.js, Git and Socket.IO">
 
-A browser-based collaborative coding workspace that uses shared rooms, synchronized document changes, syntax modes and integrated team chat to explore real-time full-stack communication.
-
-**Engineering:** React · Vite · CodeMirror · Node.js · Express · Socket.IO  
-**Status:** Local development prototype; authentication, persistence and conflict-aware editing are not yet implemented.  
-[Explore repository →](https://github.com/MCTR07/AG-the-cool)
-
-<sub>Project banners are illustrative design assets, not application screenshots or live telemetry.</sub>
-
-## 04 / Technical toolkit
-
-Technologies used in my projects, with more to learn as I build.
-
-| Area | Technologies |
+| Area | Building with |
 | :--- | :--- |
 | Programming | Python, JavaScript, HTML, CSS |
 | Frontend | React, Vite, CodeMirror |
-| Backend &amp; real-time | Node.js, Express, Socket.IO |
-| Desktop &amp; systems | Tkinter, psutil, Windows APIs |
+| Backend | Node.js, Express, Socket.IO |
+| Desktop | Tkinter, psutil, Windows APIs |
 | Development | Git, GitHub, AI-assisted development |
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Python-202124?style=flat-square&amp;logo=python&amp;logoColor=white" alt="Python">
-  <img src="https://img.shields.io/badge/JavaScript-202124?style=flat-square&amp;logo=javascript&amp;logoColor=white" alt="JavaScript">
-  <img src="https://img.shields.io/badge/React-202124?style=flat-square&amp;logo=react&amp;logoColor=white" alt="React">
-  <img src="https://img.shields.io/badge/Node.js-202124?style=flat-square&amp;logo=nodedotjs&amp;logoColor=white" alt="Node.js">
-  <img src="https://img.shields.io/badge/Git-202124?style=flat-square&amp;logo=git&amp;logoColor=white" alt="Git">
-</p>
+## Learning
 
-## 05 / Learning &amp; academic work
+Exploring applied machine learning, full-stack architecture, accessible UI design, testing and deployment.
 
-- Strengthening programming fundamentals, data structures and applied machine learning.
-- Exploring desktop applications, frontend design and full-stack engineering.
-- Learning how to test, document and deploy software responsibly.
-- [Computer Architecture — Assignment 01](https://github.com/MCTR07/Computer_Architecture_Assignment--01)
+[Computer Architecture — Assignment 01](https://github.com/MCTR07/Computer_Architecture_Assignment--01)
 
-## 06 / GitHub activity
+## Philosophy
 
-Browse my [public repositories](https://github.com/MCTR07?tab=repositories) and the native contribution graph on my [GitHub profile](https://github.com/MCTR07).
+> **Think clearly. Design deliberately. Engineer what matters.**
 
----
-
-<div align="center">
-  <img src="assets/footer.svg" alt="Build with purpose. Design with precision. Learn by doing." width="100%">
-</div>
+<img src="assets/footer-3d.svg" width="100%" alt="Build with purpose. Design with precision. Learn by doing.">
