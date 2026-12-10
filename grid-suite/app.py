@@ -88,13 +88,16 @@ class App:
         if messagebox.askyesno('Execute trusted command',f'{args}\nWorking folder: {cwd}\nTests execute repository code. Only use trusted projects.'):self.work(lambda:c.command(args,cwd))
     def setup_stack(self):
         self.package=self.field('Package (optional)')
-        self.buttons(('Inspect dependencies',lambda:self.work(lambda:c.stack_report(c.dependency_graph(),self.package.get().strip()))),('Check conflicts',lambda:self.work(lambda:c.command([c.sys.executable,'-m','pip','check']))))
+        self.buttons(('Inspect dependencies',self.inspect_dependencies),('Check conflicts',lambda:self.work(lambda:c.command([c.sys.executable,'-m','pip','check']))))
+    def inspect_dependencies(self):
+        query=self.package.get().strip(); self.work(lambda:c.stack_report(c.dependency_graph(),query))
     def setup_watch(self):
         self.url=self.field('Service URL','http://localhost:8000/');self.interval=self.field('Interval seconds','30')
         self.buttons(('Check now',self.check_now),('Start monitoring',self.start_watch),('Stop',self.stop_watch),('Recent checks',lambda:self.show('\n'.join(map(str,c.check_history())))))
     def check_now(self):
         url=self.url.get().strip();self.work(lambda:c.record_check(url),lambda r:self.show(f'{url}\nHTTP {r[0] or "unreachable"}\n{r[1]} ms'))
     def start_watch(self):
+        if self.busy: raise ValueError('Wait for current action.')
         sec=int(self.interval.get())
         if not 10<=sec<=3600:raise ValueError('Use 10–3600 seconds.')
         self.stop_watch();self.watching=True
