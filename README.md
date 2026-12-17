@@ -5,6 +5,10 @@
 
 I'm **Charan Teja Reddy**, an AI &amp; Machine Learning student exploring software engineering, intelligent systems and product design. I learn by building practical projects and refining both the implementation and the user experience.
 
+<a href="https://name-in-bloom-mctr07.vercel.app/"><img src="name-in-bloom/feature.svg" width="100%" alt="Featured project — Name in Bloom. Type a name to grow a bouquet."></a>
+
+<p align="center"><a href="https://name-in-bloom-mctr07.vercel.app/"><strong>Make a bouquet</strong></a> · <a href="https://github.com/MCTR07/MCTR07/tree/main/name-in-bloom">View source</a></p>
+
 <img src="assets/terminal.svg" width="100%" alt="Developer terminal — current focus, projects and learning">
 
 ## Activity
