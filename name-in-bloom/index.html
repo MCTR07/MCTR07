@@ -1,0 +1,183 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Name in Bloom | Type a Name</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;background-color:#f3e5ce;color:#563518;font-family:Georgia,'Times New Roman',serif;transition:background-color .4s;background-image:radial-gradient(ellipse,#fff6de44,transparent 60%,#8b5b2820)}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.21;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 210 210' width='210' height='210' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.63' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23g)' opacity='.9' d='M0 0H210V210H0Z'/%3E%3C/svg%3E")}
+main{width:min(94vw,590px,74svh);min-width:min(94vw,375px);text-align:center;position:relative;padding:15px 0 22px;container-type:inline-size}
+button{background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0;touch-action:manipulation;transition:background .2s,transform .2s}button:hover{background:#a0652112}button:active{transform:scale(.94)}button:focus-visible{outline:2px solid #845627}
+#reset{position:absolute;left:0;top:10px;border-radius:50%;width:40px;height:40px;font-size:25px}
+header{height:18cqw}#star{font-size:4.7cqw}h1{font-size:4.45cqw;margin:.65cqw auto 1cqw;font-weight:500;letter-spacing:.16em}#name{font-size:3.95cqw;letter-spacing:.16em}#name:empty:before{content:'[USER_NAME]';font-size:2.65cqw;opacity:.76}
+#garden{position:relative;width:100%;height:69cqw;transition:opacity .4s;isolation:isolate}
+#garden>svg,.stems{position:absolute;inset:0;width:100%;height:100%}
+.head{background:url(flowers.webp) no-repeat;background-size:400% 400%;aspect-ratio:1;display:block;filter:saturate(.72) sepia(.13) drop-shadow(0 2px 2px #6b431619)}
+#garden .head{position:absolute;transform:translate(-50%,-50%) rotate(var(--angle));animation:open .45s ease-out}
+@keyframes open{from{scale:.35;opacity:0}to{scale:1;opacity:1}}
+#knot{width:19%;position:absolute;left:40.5%;top:69%}svg{display:block;width:100%}
+#lower{min-height:42cqw}#caption{display:flex;justify-content:space-between;font-size:2cqw;letter-spacing:.12em;margin:1.4cqw .3cqw 1.6cqw;font-weight:bold}
+#keys{padding:1.2cqw .8cqw 1.6cqw;border:1px solid #78512140;border-radius:2.3cqw;background:#b4824210}
+.row{display:flex;align-items:center;justify-content:center}
+.key{width:10%;height:12.7cqw;font-size:3cqw;border-radius:1.1cqw;display:grid;justify-items:center;align-content:center;gap:.2cqw}
+.key .head{width:4.8cqw}.key svg{width:3.8cqw;height:3.2cqw;margin-top:-.6cqw}
+.ok,.del{height:7.8cqw;border-radius:.85cqw;font-size:2.5cqw;letter-spacing:.12em;width:14%}.del{border:1px solid #98683d70;font-size:3.5cqw}
+.ok{background:#76451e;color:#fff2db}.ok:hover{background:#573012}.ok:disabled{opacity:.54;cursor:default}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:1cqw;margin:2cqw 0 1.6cqw}
+.choices button{border:1px solid #825c3440;border-radius:1.2cqw;padding:1.1cqw;font-size:2cqw;letter-spacing:.1em;background:#89622d09}
+.choices svg{width:12cqw;margin:auto}.choices button[aria-pressed=true]{border-color:#67421d;background:#9e6a2412}
+.choices+.ok{width:32%}
+.final header{height:6cqw}.final #garden{scale:1.07;margin:3cqw 0}.final #lower{min-height:30cqw}
+#banner{position:relative;display:grid;place-items:center;height:17cqw;margin-top:3cqw}
+#banner svg{position:absolute;inset:0;height:100%}#banner span{position:relative;letter-spacing:.13em}
+#papers{display:flex;align-items:center;justify-content:center;gap:5cqw;margin:4cqw auto 3cqw}
+#papers button{width:5.6cqw;height:5.6cqw;border-radius:50%;border:1px solid #835e3959;font-size:2.8cqw}
+#papers button[aria-pressed=true]{outline:1px solid #745031;outline-offset:3px}
+small{font-size:2cqw;letter-spacing:.17em}
+[hidden]{display:none!important}
+@media(max-width:520px){#caption,small,.choices button{font-size:2.45cqw}.key{height:15cqw;font-size:3.7cqw}.key .head{width:5.8cqw}.ok,.del{height:9cqw;font-size:3.2cqw}.choices button{padding:2cqw}#papers button{width:7cqw;height:7cqw}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.spacebar{display:block;width:46%;height:clamp(34px,6.4cqw,42px);margin:1cqw auto 0;border:1px solid #98683d70;border-radius:.9cqw;font-size:clamp(11px,2.1cqw,14px);letter-spacing:.19em;text-indent:.19em;background:#fff9e42e}
+#name,#banner span{white-space:pre;word-spacing:.16em}
+#name.waiting:after{content:"";display:inline-block;height:.88em;border-right:1px solid currentColor}
+main{width:min(94vw,590px,68svh)}
+ 
+.head.extra{background-image:url(botanical.webp)}
+#keys .tools{display:flex;align-items:center;gap:1%;margin:1.2cqw .5cqw .1cqw}
+.tools button{margin:0;height:clamp(35px,7.2cqw,48px);border:1px solid #98683d70;border-radius:.9cqw;font-size:clamp(11px,2.4cqw,15px);min-width:10%;padding:0 .7cqw}
+.tools .spacebar{flex:1;letter-spacing:.1em}
+.tools .quick{font-size:clamp(18px,4cqw,26px)}
+.tools .switch{min-width:13%;background:#8b572318}
+.tools .shift{font-size:4cqw}
+#keys .symbol{font-size:clamp(19px,4.5cqw,30px)}
+#keys button[aria-pressed=true]{background:#784a28;color:#fff2da}
+#name,#banner span{unicode-bidi:isolate}
+</style>
+<main><button id="reset" aria-label="Start over" hidden>↺</button><header><div id="star">✦</div><h1>TYPE A NAME</h1><div id="name" aria-live="polite"></div></header><div id="garden" role="img" aria-label="Botanical bouquet"></div><section id="lower"></section></main>
+<script>
+const $=q=>document.querySelector(q)
+const types={A:0,B:5,C:10,D:12,E:14,F:15,G:7,H:9,I:13,J:4,K:8,L:6,M:15,N:4,O:13,P:7,Q:9,R:1,S:3,T:10,U:6,V:0,W:4,X:10,Y:2,Z:12}
+Object.assign(types,{O:11,U:4,J:16,M:17,N:18,Q:19,T:20,V:21,W:22,X:23,Z:24,P:25})
+;[26,27,28,29,30,31,12,5,9,13].forEach((id,i)=>types[i]=id)
+let mode=0,lowercase=false
+const rows=[["QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM"], ["1234567890", "@#$%&*+()", "!?/:;,\""], ["[]{}<>^~|\\", "='`.-_+\u00d7\u00f7", "\u2665\u2661\u2605\u2726\u221e\u00a9\u00ae"]]
+const allowed=rows.flat().join('')+'abcdefghijklmnopqrstuvwxyz'
+const flowersOf=()=>letters.toUpperCase().replace(/[^A-Z0-9]/g,'')
+const bows=['IVORY','CHAMPAGNE','BLUSH','GOLD SILK','PEARL','ROSE GOLD']
+const colors=['#ebd8b4','#c2915f','#d9a193','#d2953d','#d5c5b6','#be7862']
+const papers=['#f3e5ce','#efd0bc','#fff8e9','#d9bc9b','#e5dfcb']
+let letters='',stage=0,ribbon=1,paper=0
+function head(letter,style=''){
+let n=types[letter.toUpperCase()]
+return '<i class="head' + (n>=16?' extra':'') + '" style="background-position:'+((n%4)*100/3)+'% '+(Math.floor(n%16/4)*100/3)+'%;'+style+'"></i>'
+}
+function bow(i,id){
+let c=colors[i],g='url(#'+id+')',k='url(#'+id+'k)'
+let half='<path d="M48 30 Q41 50 22 62 L32 62 L34 70 Q48 55 52 33" fill="'+k+'"/><path d="M48 27 C34 6 9 -7 3 10 C-5 34 12 56 47 34Z" fill="'+g+'"/><path d="M44 29 Q16 6 5 12 Q9 32 44 32" fill="#5a2f16" opacity=".25"/><path d="M44 28 Q19 6 5 11 Q19 8 44 30" fill="#fff5d5" opacity=".65"/>'
+return `<svg viewBox="0 0 100 72" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="1" x2=".38" y2="0"><stop stop-color="#553320"/><stop offset=".37" stop-color="${c}"/><stop offset=".54" stop-color="#fff0d6"/><stop offset=".67" stop-color="${c}"/><stop offset="1" stop-color="${c}"/></linearGradient><linearGradient id="${id}k"><stop stop-color="#714631"/><stop offset=".43" stop-color="${c}"/><stop offset="1" stop-color="#734b36"/></linearGradient></defs>${half}<g transform="translate(100) scale(-1 1)">${half}</g><rect x="42" y="22" width="16" height="18" rx="5" fill="${k}"/></svg>`
+}
+function layout(n){
+if(n===1)return [[50,19]]
+if(n===2)return [[39,25],[61,25]]
+if(n===3)return [[39,32],[61,32],[50,14]]
+let rows=n<=5?[n-2,2]:n<=8?[3,n-3]:n<=12?[4,Math.ceil((n-4)/2),Math.floor((n-4)/2)]:[5,5,n-10>5?5:n-10,n-15].filter(v=>v>0)
+let out=[]
+rows.forEach((m,j)=>{for(let a=0;a<m;a++){
+let d=a-(m-1)/2
+out.push([50+d*(n>12?13:16)+(j%2?1:-1), (rows.length===2?33:rows.length===3?39:43)-j*(rows.length===2?18:rows.length===3?14:11)+Math.abs(d)*1.8])
+}})
+return out
+}
+function bouquet(){
+let word=flowersOf()||'QYDFAGMRX',n=word.length,pts=layout(n),size=n<4?18.2:n<=8?17:n<=12?15:13
+let stems='',petals=''
+pts.forEach(([x,y],i)=>{
+let slope=(x-50)/(54-y),tx=50-slope*13
+stems+=`<path d="M${x} ${y} L${tx} 67" stroke="#7a653a" opacity=".8" stroke-width=".19"/>`
+for(let j=0;j<3;j++){
+let r=.36+j*.18,u=x+(50-x)*r,v=y+(54-y)*r,dir=(i+j)%2?-1:1
+stems+=`<g transform="translate(${u} ${v}) scale(${dir} 1)"><path d="M0 0 Q1 -3 5 -4 Q3 -.6 0 0" fill="#807542" opacity=".52"/><path d="M0 0 L5 -4" stroke="#67502c" stroke-width=".11"/></g>`
+}
+petals+=head(word[i],`left:${x}%;top:${y*100/69}%;width:${size}%;--angle:${(i*37+Number(types[word[i]])*7)%42-20}deg`)
+})
+$('#garden').style.opacity=flowersOf()?'1':'.39'
+$('#garden').innerHTML='<svg viewBox="0 0 100 69">'+stems+'</svg>'+petals+'<div id="knot">'+bow(ribbon,'silk')+'</div>'
+$('#name').textContent=letters
+$('#name').className=letters.endsWith(' ')?'waiting':''
+$('#name').style.fontSize=Math.min(3.95,84/Math.max(1,letters.length))+'cqw'
+if(!stage){$('#count').textContent=String(flowersOf().length).padStart(2,'0')+' / 18';$('.ok').disabled=!flowersOf()}
+}
+function press(k){
+if(k==='reset'){letters='';mode=0;lowercase=false;stage=0;paper=0;ribbon=1;document.body.style.backgroundColor=papers[0];render();return}
+if(k==='Enter'&&flowersOf()&&stage<2){letters=letters.trim();stage++;render();return}
+if(stage!==0)return
+if(k==='Backspace')letters=letters.slice(0,-1)
+else if(letters.length>=35)return
+else if(k==='Space'&&letters&&!letters.endsWith(' '))letters+=' '
+else if(k.length===1&&allowed.includes(k)&&(!/[a-z0-9]/i.test(k)||flowersOf().length<18))letters+=k
+else return
+bouquet()
+}
+const mini='<svg viewBox="0 0 20 18"><path d="M10 0v18M10 10Q2 9 3 4Q10 5 10 10M10 14Q17 13 18 8Q11 9 10 14" fill="#827249" stroke="#716739" stroke-width=".85"/></svg>'
+function keyboard(){
+const key=k=>{
+const flower=/[a-z0-9]/i.test(k)
+const code=k.codePointAt(0)
+return '<button class="key'+(flower?'':' symbol')+'" data-char="'+code+'">'+(flower?head(k)+mini:'')+'&#'+code+';</button>'
+}
+let [one,two,three]=rows[mode].map(row=>Array.from(lowercase&&mode===0?row.toLowerCase():row,key).join(''))
+let tabs=['ABC','123','#+='].map((title,i)=>i===mode?'':'<button class="switch" data-mode="'+i+'">'+title+'</button>').join('')
+let shift=mode===0?'<button class="shift" aria-pressed="'+lowercase+'" aria-label="Toggle letter case" data-shift="1">⇧</button>':''
+let quick=['.','_','-'].map(c=>'<button class="quick" data-char="'+c.charCodeAt(0)+'">'+c+'</button>').join('')
+$('#keys').innerHTML='<div class="row">'+one+'</div><div class="row">'+two+'</div><div class="row"><button class="del" aria-label="Backspace" data-key="Backspace">⌫</button>'+three+'<button class="ok" data-key="Enter">OK</button></div><div class="tools">'+tabs+shift+'<button class="spacebar" data-key="Space">SPACE</button>'+quick+'</div>'
+$('.ok').disabled=!flowersOf()
+}
+function render(){
+$('main').className=stage===2?'final':''
+$('#reset').hidden=stage===0
+$('h1').hidden=$('#name').hidden=stage===2
+$('h1').textContent=stage?'PICK A BOW':'TYPE A NAME'
+let l=$('#lower')
+if(!stage){
+l.innerHTML='<div id="caption"><span>TAP KEYS TO GROW A BOUQUET</span><span id="count"></span></div><div id="keys"></div>'
+keyboard()
+}else if(stage===1){
+l.innerHTML='<div class="choices">'+bows.map((title,i)=>'<button aria-pressed="'+(i===ribbon)+'" data-bow="'+i+'">'+bow(i,'sample'+i)+title+'</button>').join('')+'</div><button class="ok" data-key="Enter">OK</button>'
+}else{
+l.innerHTML=`<div id="banner"><svg viewBox="0 0 500 85"><defs><linearGradient id="fold"><stop stop-color="#e4ceab"/><stop offset=".15" stop-color="#b78d5d"/><stop offset=".85" stop-color="#b78d5d"/><stop offset="1" stop-color="#e4ceab"/></linearGradient><linearGradient id="scroll" x2="0" y2="1"><stop stop-color="#d4b28c"/><stop offset=".23" stop-color="#f0dfc1"/><stop offset=".65" stop-color="#f7e8d0"/><stop offset="1" stop-color="#d8b996"/></linearGradient></defs><g stroke="#98704c" stroke-width="1"><path fill="url(#fold)" d="M9 27H491L480 43L491 62H9L21 43Z"/><path fill="#8a613b" d="M37 58L55 71V56 M463 58L445 71V56"/><path fill="url(#scroll)" d="M54 20Q250 6 446 20L445 71Q250 56 55 71Z"/></g></svg><span style="font-size:${Math.min(5.4,68/letters.length)}cqw"></span></div><div id="papers">${papers.map((c,i)=>'<button aria-label="'+['Ivory','Blush','Cream','Kraft','Sage'][i]+' paper" aria-pressed="'+(paper===i)+'" style="background:'+c+'" data-paper="'+i+'">'+(i===4?'✧':'')+'</button>').join('')}</div><small>TAP TO CHANGE PAPER</small>` 
+$('#banner span').textContent=letters
+}
+bouquet()
+}
+document.addEventListener('click',e=>{
+let btn=e.target.closest('button')
+if(!btn)return
+let a=btn.dataset
+if(btn.id==='reset')press('reset')
+else if(a.mode!==undefined){mode=Number(a.mode);keyboard()}
+else if(a.shift){lowercase=!lowercase;keyboard()}
+else if(a.char)press(String.fromCodePoint(Number(a.char)))
+else if(a.key)press(a.key)
+else if(a.bow!==undefined){
+ribbon=Number(a.bow)
+document.querySelectorAll('[data-bow]').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===ribbon)))
+$('#knot').innerHTML=bow(ribbon,'silk')
+}else if(a.paper!==undefined){
+paper=Number(a.paper)
+document.body.style.backgroundColor=papers[paper]
+document.querySelectorAll('[data-paper]').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===paper)))
+}
+})
+document.addEventListener('paste',e=>{
+if(stage)return
+e.preventDefault()
+for(const ch of e.clipboardData.getData('text').slice(0,70))if(allowed.includes(ch)||ch===' ')press(ch===' '?'Space':ch)
+})
+document.addEventListener('keydown',e=>{
+if(e.metaKey||e.altKey||e.ctrlKey)return
+if(e.key==='Enter'&&e.target.matches('button:focus-visible')&&e.target.dataset.key!=='Enter')return
+if(e.key===' '&&stage===0){e.preventDefault();press('Space');return}
+if(e.key==='Backspace'||e.key==='Enter'||(e.key.length===1&&allowed.includes(e.key))){
+e.preventDefault();press(e.key)
+}
+})
+render()
+</script></html>

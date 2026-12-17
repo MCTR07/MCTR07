@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 200" width="900" height="200" role="img" aria-label="Name in Bloom — turn a name into a bouquet">
+<defs>
+<radialGradient id="paper"><stop stop-color="#fff8e9"/><stop offset="1" stop-color="#efdfc6"/></radialGradient>
+<path id="petal" d="M0 0C-5-8-22-39-7-42Q0-46 7-42C22-39 5-8 0 0Z" stroke="#845029" stroke-width=".7"/>
+<g id="pair"><use href="#petal"/><use href="#petal" transform="rotate(180)"/></g>
+<g id="flower"><use href="#pair"/><use href="#pair" transform="rotate(45)"/><use href="#pair" transform="rotate(90)"/><use href="#pair" transform="rotate(135)"/><circle r="9" fill="#b97b30" stroke="#84481d"/><circle r="5" fill="#643516"/></g>
+</defs>
+<rect width="900" height="200" rx="12" fill="url(#paper)"/>
+<rect x="9" y="9" width="882" height="182" rx="7" fill="none" stroke="#ab7745" stroke-opacity=".48"/>
+<g fill="#5a3319"><text x="48" y="52" font-family="monospace" font-size="15" letter-spacing="4">FEATURED PROJECT</text>
+<text x="46" y="119" font-family="Georgia,serif" font-size="61">Name in Bloom</text>
+<text x="50" y="158" font-family="Georgia,serif" font-size="22" font-style="italic">Type a name to grow a bouquet.</text></g>
+<path stroke="#707449" stroke-width="2" d="M694 177l79-92m-39 92L654 85m61 92V59"/>
+<use href="#flower" transform="translate(650 94) rotate(8) scale(.85)" fill="#fff8df"/>
+<use href="#flower" transform="translate(775 94) rotate(-8) scale(.85)" fill="#c7c4de"/>
+<use href="#flower" transform="translate(715 64) rotate(18)" fill="#e7a0a0"/>
+<path d="M715 148C655 108 679 183 715 148C750 183 775 108 715 148Z" fill="#b77545" stroke="#724629"/>
+</svg>
