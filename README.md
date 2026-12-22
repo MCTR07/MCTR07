@@ -13,9 +13,9 @@ I'm **Charan Teja Reddy**, an AI &amp; Machine Learning student exploring softwa
 
 ## Activity
 
-<a href="https://github.com/MCTR07#year-list-container"><img src="assets/activity-3d.svg" width="100%" alt="Isometric snapshot of 10 public default-branch commits authored by MCTR07 over four UTC dates, recorded December 10, 2026"></a>
+<a href="https://github.com/MCTR07#year-list-container"><img src="assets/activity-3d.svg" width="100%" alt="Isometric GitHub contribution calendar for MCTR07"></a>
 
-<sub>Custom 3D snapshot from the five public repositories' default-branch commit histories, before this profile update. It is not the complete GitHub contribution calendar and does not refresh automatically.</sub>
+<sub>Custom 3D calendar refreshed daily from GitHub's contribution API after each successful [graph update](https://github.com/MCTR07/MCTR07/actions/workflows/contributions.yml). The native calendar remains the authoritative count; visibility may differ for private activity.</sub>
 
 <a href="https://github.com/MCTR07"><img src="https://github-readme-activity-graph.vercel.app/graph?username=MCTR07&amp;bg_color=111214&amp;color=e4e4e7&amp;line=ff514a&amp;point=ffffff&amp;area=true&amp;hide_border=true" width="100%" alt="GitHub activity graph (external service)"></a>
 
